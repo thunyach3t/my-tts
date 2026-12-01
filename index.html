@@ -187,7 +187,7 @@
                     <h3 id="table-title" class="font-bold text-slate-100 text-sm sm:text-base flex items-center gap-2">
                         <!-- Dynamic JS -->
                     </h3>
-                    <div class="flex items-center gap-3 text-xs text-slate-400 font-medium">
+                    <div class="flex items-center gap-3 text-xs text-slate-400 font-medium flex-wrap">
                         <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> ขบวนถัดไป</span>
                         <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-600 inline-block"></span> ผ่านไปแล้ว</span>
                     </div>
@@ -217,6 +217,7 @@
             <p>ตารางเวลารถไฟ สายวงเวียนใหญ่ - มหาชัย (รฟท.) • ข้อมูลตรงตามตารางเดินรถจริง 100%</p>
         </div>
     </footer>
+
 
     <!-- JavaScript Data & Logic -->
     <script>
@@ -254,7 +255,7 @@
         const OUTBOUND_TRAINS = [
             { id: "9303", hasAC: false, type: "รถชานเมือง", times: { "วงเวียนใหญ่":"05:30", "ตลาดพลู":"05:34", "วุฒากาศ":"05:36", "คลองต้นไทร":null, "จอมทอง":null, "วัดไทร":"05:40", "วัดสิงห์":"05:43", "บางบอน":"05:47", "การเคหะ":"05:50", "รางสะแก":null, "รางโพธิ์":"05:54", "สามแยก":"05:57", "พรมแดน":"06:00", "ทุ่งสีทอง":"06:03", "บางน้ำจืด":"06:06", "คอกควาย":"06:11", "บ้านขอม":"06:17", "คลองจาก":null, "นิคมรถไฟมหาชัย":"06:22", "มหาชัย":"06:23" } },
             { id: "9311", hasAC: false, type: "รถชานเมือง", times: { "วงเวียนใหญ่":"06:25", "ตลาดพลู":"06:29", "วุฒากาศ":"06:31", "คลองต้นไทร":null, "จอมทอง":"06:34", "วัดไทร":"06:36", "วัดสิงห์":"06:39", "บางบอน":"06:44", "การเคหะ":"06:47", "รางสะแก":null, "รางโพธิ์":"06:56", "สามแยก":"06:59", "พรมแดน":"07:02", "ทุ่งสีทอง":"07:05", "บางน้ำจืด":"07:08", "คอกควาย":"07:15", "บ้านขอม":"07:21", "คลองจาก":null, "นิคมรถไฟมหาชัย":"07:26", "มหาชัย":"07:27" } },
-            { id: "9321", hasAC: true, type: "รถชานเมือง", times: { "วงเวียนใหญ่":"07:00", "ตลาดพลู":"07:04", "วุฒากาศ":"07:06", "คลองต้นไทร":null, "จอมทอง":"07:09", "วัดไทร":"07:11", "วัดสิงห์":"07:14", "บางบอน":"07:18", "การเคหะ":"07:21", "รางสะแก":null, "รางโพธิ์":"07:29", "สามแยก":"07:32", "พรมแดน":"07:35", "ทุ่งสีทอง":"07:38", "บางน้ำจืด":"07:41", "คอกควาย":"07:46", "บ้านขอม":"07:52", "คลองจาก":null, "นิคมรถไฟมหาชัย":"07:59", "มหาชัย":"07:58" } },
+            { id: "9321", hasAC: true, type: "รถชานเมือง", times: { "วงเวียนใหญ่":"07:00", "ตลาดพลู":"07:04", "วุฒากาศ":"07:06", "คลองต้นไทร":null, "จอมทอง":"07:09", "วัดไทร":"07:11", "วัดสิงห์":"07:14", "บางบอน":"07:18", "การเคหะ":"07:21", "รางสะแก":null, "รางโพธิ์":"07:29", "สามแยก":"07:32", "พรมแดน":"07:35", "ทุ่งสีทอง":"07:38", "บางน้ำจืด":"07:41", "คอกควาย":"07:46", "บ้านขอม":"07:52", "คลองจาก":null, "นิคมรถไฟมหาชัย":"07:59", "มหาชัย":"08:00" } },
             { id: "9341", hasAC: false, type: "รถชานเมือง", times: { "วงเวียนใหญ่":"07:40", "ตลาดพลู":"07:44", "วุฒากาศ":"07:45", "คลองต้นไทร":"07:50", "จอมทอง":"07:53", "วัดไทร":"07:56", "วัดสิงห์":"07:59", "บางบอน":"08:04", "การเคหะ":"08:07", "รางสะแก":null, "รางโพธิ์":"08:11", "สามแยก":"08:13", "พรมแดน":"08:16", "ทุ่งสีทอง":"08:19", "บางน้ำจืด":"08:22", "คอกควาย":"08:27", "บ้านขอม":"08:32", "คลองจาก":null, "นิคมรถไฟมหาชัย":"08:38", "มหาชัย":"08:39" } },
             { id: "9305", hasAC: false, type: "รถชานเมือง", times: { "วงเวียนใหญ่":"08:35", "ตลาดพลู":"08:39", "วุฒากาศ":"08:41", "คลองต้นไทร":null, "จอมทอง":null, "วัดไทร":"08:45", "วัดสิงห์":"08:48", "บางบอน":"08:53", "การเคหะ":"08:56", "รางสะแก":null, "รางโพธิ์":"09:00", "สามแยก":"09:02", "พรมแดน":"09:05", "ทุ่งสีทอง":"09:08", "บางน้ำจืด":"09:10", "คอกควาย":"09:15", "บ้านขอม":"09:21", "คลองจาก":null, "นิคมรถไฟมหาชัย":"09:27", "มหาชัย":"09:28" } },
             { id: "9313", hasAC: false, type: "รถชานเมือง", times: { "วงเวียนใหญ่":"09:40", "ตลาดพลู":"09:44", "วุฒากาศ":"09:46", "คลองต้นไทร":null, "จอมทอง":null, "วัดไทร":"09:50", "วัดสิงห์":"09:53", "บางบอน":"09:58", "การเคหะ":"10:01", "รางสะแก":null, "รางโพธิ์":"10:07", "สามแยก":"10:10", "พรมแดน":"10:13", "ทุ่งสีทอง":"10:16", "บางน้ำจืด":"10:19", "คอกควาย":"10:24", "บ้านขอม":"10:30", "คลองจาก":null, "นิคมรถไฟมหาชัย":"10:35", "มหาชัย":"10:36" } },
@@ -276,8 +277,8 @@
             { id: "9310", hasAC: false, type: "รถชานเมือง", times: { "มหาชัย":"05:20", "นิคมรถไฟมหาชัย":"05:22", "คลองจาก":"05:24", "บ้านขอม":"05:28", "คอกควาย":"05:34", "บางน้ำจืด":"05:39", "ทุ่งสีทอง":"05:42", "พรมแดน":"05:45", "สามแยก":"05:48", "รางโพธิ์":"05:54", "รางสะแก":null, "การเคหะ":"05:58", "บางบอน":"06:01", "วัดสิงห์":"06:06", "วัดไทร":"06:08", "จอมทอง":null, "คลองต้นไทร":null, "วุฒากาศ":"06:12", "ตลาดพลู":"06:14", "วงเวียนใหญ่":"06:17" } },
             { id: "9320", hasAC: true, type: "รถชานเมือง", times: { "มหาชัย":"05:55", "นิคมรถไฟมหาชัย":"05:57", "คลองจาก":"05:59", "บ้านขอม":"06:04", "คอกควาย":"06:12", "บางน้ำจืด":"06:16", "ทุ่งสีทอง":"06:18", "พรมแดน":"06:21", "สามแยก":"06:24", "รางโพธิ์":"06:27", "รางสะแก":null, "การเคหะ":"06:30", "บางบอน":"06:33", "วัดสิงห์":"06:40", "วัดไทร":"06:43", "จอมทอง":"06:46", "คลองต้นไทร":null, "วุฒากาศ":"06:49", "ตลาดพลู":"06:51", "วงเวียนใหญ่":"06:54" } },
             { id: "9340", hasAC: false, type: "รถชานเมือง", times: { "มหาชัย":"06:25", "นิคมรถไฟมหาชัย":"06:27", "คลองจาก":"06:29", "บ้านขอม":"06:34", "คอกควาย":"06:40", "บางน้ำจืด":"06:45", "ทุ่งสีทอง":"06:47", "พรมแดน":"06:50", "สามแยก":"06:53", "รางโพธิ์":"06:56", "รางสะแก":"06:59", "การเคหะ":"07:02", "บางบอน":"07:05", "วัดสิงห์":"07:14", "วัดไทร":"07:16", "จอมทอง":"07:19", "คลองต้นไทร":"07:22", "วุฒากาศ":"07:24", "ตลาดพลู":"07:26", "วงเวียนใหญ่":"07:29" } },
-            { id: "9304", hasAC: false, type: "รถชานเมือง", times: { "มหาชัย":"07:00", "นิคมรถไฟมหาชัย":"07:02", "คลองจาก":"07:04", "บ้านขอม":"07:08", "คอกควาย":"07:14", "บางน้ำจืด":"07:18", "ทุ่งสีทอง":"07:20", "พรมแดน":"07:23", "สามแยก":"07:26", "รางโพธิ์":"07:29", "รางสะแก":"08:37", "การเคหะ":"07:34", "บางบอน":"07:37", "วัดสิงห์":"07:41", "วัดไทร":"07:44", "จอมทอง":"07:47", "คลองต้นไทร":"07:50", "วุฒากาศ":"07:52", "ตลาดพลู":"07:54", "วงเวียนใหญ่":"07:58" } },
-            { id: "9312", hasAC: false, type: "รถชานเมือง", times: { "มหาชัย":"08:00", "นิคมรถไฟมหาชัย":"08:02", "คลองจาก":null, "บ้านขอม":"08:08", "คอกควาย":"08:14", "บางน้ำจืด":"08:23", "ทุ่งสีทอง":"08:26", "พรมแดน":"08:29", "สามแยก":"08:32", "รางโพธิ์":"08:35", "รางสะแก":null, "การเคหะ":"08:39", "บางบอน":"08:42", "วัดสิงห์":"08:49", "วัดไทร":"08:52", "จอมทอง":"08:55", "คลองต้นไทร":null, "วุฒากาศ":"08:58", "ตลาดพลู":"09:00", "วงเวียนใหญ่":"09:03" } },
+            { id: "9304", hasAC: false, type: "รถชานเมือง", times: { "มหาชัย":"07:00", "นิคมรถไฟมหาชัย":"07:02", "คลองจาก":"07:04", "บ้านขอม":"07:08", "คอกควาย":"07:14", "บางน้ำจืด":"07:18", "ทุ่งสีทอง":"07:20", "พรมแดน":"07:23", "สามแยก":"07:26", "รางโพธิ์":"07:29", "รางสะแก":null, "การเคหะ":"07:34", "บางบอน":"07:37", "วัดสิงห์":"07:41", "วัดไทร":"07:44", "จอมทอง":"07:47", "คลองต้นไทร":"07:50", "วุฒากาศ":"07:52", "ตลาดพลู":"07:54", "วงเวียนใหญ่":"07:58" } },
+            { id: "9312", hasAC: false, type: "รถชานเมือง", times: { "มหาชัย":"08:00", "นิคมรถไฟมหาชัย":"08:02", "คลองจาก":null, "บ้านขอม":"08:08", "คอกควาย":"08:14", "บางน้ำจืด":"08:23", "ทุ่งสีทอง":"08:26", "พรมแดน":"08:29", "สามแยก":"08:32", "รางโพธิ์":"08:35", "รางสะแก":"08:37", "การเคหะ":"08:39", "บางบอน":"08:42", "วัดสิงห์":"08:49", "วัดไทร":"08:52", "จอมทอง":"08:55", "คลองต้นไทร":null, "วุฒากาศ":"08:58", "ตลาดพลู":"09:00", "วงเวียนใหญ่":"09:03" } },
             { id: "9322", hasAC: true, type: "รถชานเมือง", times: { "มหาชัย":"09:35", "นิคมรถไฟมหาชัย":"09:37", "คลองจาก":null, "บ้านขอม":"09:43", "คอกควาย":"09:49", "บางน้ำจืด":"09:55", "ทุ่งสีทอง":"09:58", "พรมแดน":"10:01", "สามแยก":"10:04", "รางโพธิ์":"10:07", "รางสะแก":null, "การเคหะ":"10:11", "บางบอน":"10:14", "วัดสิงห์":"10:19", "วัดไทร":"10:22", "จอมทอง":null, "คลองต้นไทร":null, "วุฒากาศ":"10:27", "ตลาดพลู":"10:29", "วงเวียนใหญ่":"10:32" } },
             { id: "9342", hasAC: false, type: "รถชานเมือง", times: { "มหาชัย":"10:40", "นิคมรถไฟมหาชัย":"10:42", "คลองจาก":null, "บ้านขอม":"10:48", "คอกควาย":"10:54", "บางน้ำจืด":"10:59", "ทุ่งสีทอง":"11:02", "พรมแดน":"11:05", "สามแยก":"11:08", "รางโพธิ์":"11:11", "รางสะแก":null, "การเคหะ":"11:16", "บางบอน":"11:19", "วัดสิงห์":"11:24", "วัดไทร":"11:27", "จอมทอง":"11:30", "คลองต้นไทร":null, "วุฒากาศ":"11:34", "ตลาดพลู":"11:35", "วงเวียนใหญ่":"11:39" } },
             { id: "9314", hasAC: false, type: "รถชานเมือง", times: { "มหาชัย":"11:45", "นิคมรถไฟมหาชัย":"11:47", "คลองจาก":null, "บ้านขอม":"11:53", "คอกควาย":"11:59", "บางน้ำจืด":"12:04", "ทุ่งสีทอง":"12:07", "พรมแดน":"12:10", "สามแยก":"12:13", "รางโพธิ์":"12:16", "รางสะแก":null, "การเคหะ":"12:20", "บางบอน":"12:23", "วัดสิงห์":"12:30", "วัดไทร":"12:33", "จอมทอง":null, "คลองต้นไทร":null, "วุฒากาศ":"12:39", "ตลาดพลู":"12:41", "วงเวียนใหญ่":"12:44" } },
@@ -427,49 +428,6 @@
             }
         }
 
-        function toggleNotification(dir) {
-            if (!("Notification" in window)) {
-                alert("เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน");
-                return;
-            }
-
-            if (Notification.permission !== "granted") {
-                Notification.requestPermission().then(permission => {
-                    if (permission === "granted") {
-                        enableAlert(dir);
-                    } else {
-                        alert("โปรดอนุญาตสิทธิ์การแจ้งเตือนในตั้งค่าเบราว์เซอร์");
-                    }
-                });
-            } else {
-                enableAlert(dir);
-            }
-        }
-
-        function enableAlert(dir) {
-            if (dir === 'outbound') {
-                alertEnabledOutbound = !alertEnabledOutbound;
-            } else {
-                alertEnabledInbound = !alertEnabledInbound;
-            }
-            updateAllViews();
-        }
-
-        function checkAndSendNotification(nextOutbound, nextInbound) {
-            if (alertEnabledOutbound && nextOutbound && nextOutbound.totalSecs === 180) {
-                new Notification("🚆 รถไฟกำลังจะมาถึง!", {
-                    body: `ขบวน ${nextOutbound.train.id} (เที่ยวไป) กำลังจะถึงสถานี ${currentStation} ในอีก 3 นาที!`,
-                    icon: "https://cdn-icons-png.flaticon.com/512/3448/3448610.png"
-                });
-            }
-            if (alertEnabledInbound && nextInbound && nextInbound.totalSecs === 180) {
-                new Notification("🚆 รถไฟกำลังจะมาถึง!", {
-                    body: `ขบวน ${nextInbound.train.id} (เที่ยวกลับ) กำลังจะถึงสถานี ${currentStation} ในอีก 3 นาที!`,
-                    icon: "https://cdn-icons-png.flaticon.com/512/3448/3448610.png"
-                });
-            }
-        }
-
         function updateAllViews() {
             const nextOutbound = getNextTrain(OUTBOUND_TRAINS, currentStation);
             const nextInbound = getNextTrain(INBOUND_TRAINS, currentStation);
@@ -486,12 +444,13 @@
 
             if (!nextData) {
                 info.innerText = "เหลืออีก 0 ขบวนวันนี้";
-                box.innerHTML = `
+                const emptyHTML = `
                     <div class="py-5 text-center text-slate-400 bg-slate-900/40 rounded-xl border border-slate-700/50">
                         <i class="fa-solid fa-moon text-amber-400 text-xl mb-1"></i>
                         <p class="text-xs">ไม่มีขบวนรถให้บริการในเวลานี้แล้ว</p>
                     </div>
                 `;
+                if (box.dataset.last !== emptyHTML) { box.innerHTML = emptyHTML; box.dataset.last = emptyHTML; }
                 return;
             }
 
@@ -509,7 +468,7 @@
                 ? `<span class="text-xs bg-sky-500/20 border border-sky-400/40 text-sky-300 px-2 py-0.5 rounded ml-2 font-medium inline-flex items-center gap-1"><i class="fa-solid fa-snowflake text-[10px]"></i> รถชานเมือง</span>`
                 : `<span class="text-xs text-slate-400 bg-slate-700/50 px-2 py-0.5 rounded ml-2">รถชานเมือง</span>`;
 
-            box.innerHTML = `
+            const cardHTML = `
                 <div class="space-y-3">
                     <div class="flex items-center justify-between">
                         <div>
@@ -527,20 +486,34 @@
                             <i class="fa-solid fa-stopwatch text-base"></i>
                             <span>จะมาถึงในอีก <strong class="text-base text-amber-300 font-mono">${formatCountdown(nextData.totalSecs)}</strong></span>
                         </div>
+                        <button onclick="openTts('${nextData.train.id}')" title="ติดตามขบวน ${nextData.train.id} แบบ Real Time (TTS)" class="px-3 py-2 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-lg transition-all shadow-md active:scale-95 flex items-center gap-1.5 text-xs whitespace-nowrap">
+                            <i class="fa-solid fa-satellite-dish"></i><span>Real Time Tracking</span>
+                        </button>
                     </div>
                 </div>
             `;
+            if (box.dataset.last !== cardHTML) { box.innerHTML = cardHTML; box.dataset.last = cardHTML; }
         }
 
         function openGoogleMaps(stName) {
+            // ค้นหาด้วย "ชื่อสถานี" จริง ๆ และให้แผนที่เล็งไปที่พิกัดสถานีนั้น (กันชื่อซ้ำ เช่น สามแยก/การเคหะ)
             const stObj = STATIONS_COORDS.find(s => s.name === stName);
-            if (stObj) {
-                const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${stObj.lat},${stObj.lng}`;
-                window.open(mapsUrl, '_blank');
-            } else {
-                const mapsUrl = `https://www.google.com/maps/search/?api=1&query=สถานีรถไฟ${encodeURIComponent(stName)}`;
-                window.open(mapsUrl, '_blank');
-            }
+            const q = encodeURIComponent('สถานีรถไฟ' + stName);
+            const url = stObj
+                ? `https://www.google.com/maps/search/${q}/@${stObj.lat},${stObj.lng},17z`
+                : `https://www.google.com/maps/search/?api=1&query=${q}`;
+            window.open(url, '_blank', 'noopener');
+        }
+
+        // ===== TTS (ระบบติดตามขบวนรถ รฟท.) =====
+        // ลิงก์ระบุเลขขบวน + วันที่ (ค.ศ.) ของวันนี้
+        const TTS_BASE = 'https://ttsview.railway.co.th';
+        function openTts(trainId) {
+            const now = new Date();
+            const dd = String(now.getDate()).padStart(2, '0');
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const url = `${TTS_BASE}/searchresult_2023.php?trainno=${trainId}&date=${dd}-${mm}-${now.getFullYear()}&lang=th`;
+            window.open(url, '_blank', 'noopener');
         }
 
         function renderTable() {
@@ -571,21 +544,17 @@
                 headHTML += `
                     <th class="py-3 px-2 text-center ${colBg} font-mono text-xs sm:text-sm">
                         <div class="flex flex-col items-center justify-center">
-                            <span>${t.id}</span>
+                            <span onclick="openTts('${t.id}')" class="underline underline-offset-4 decoration-sky-400/60 hover:decoration-sky-300 cursor-pointer hover:text-sky-300" title="ติดตามขบวน ${t.id} ใน TTS (วันนี้)">${t.id} <i class="fa-solid fa-satellite-dish text-[9px] text-sky-400"></i></span>
                             ${icon}
                         </div>
                     </th>
                 `;
             });
-            headEl.innerHTML = headHTML;
-
-            bodyEl.innerHTML = '';
+            let bodyHTML = '';
             const stationOrder = isOut ? STATIONS_LIST : [...STATIONS_LIST].reverse();
 
             stationOrder.forEach(stName => {
                 const isCurrentSelectedStation = stName === currentStation;
-                const tr = document.createElement('tr');
-                
                 let rowBg = "hover:bg-slate-700/30 transition-all";
                 let stLabel = `<span onclick="openGoogleMaps('${stName}')" class="underline underline-offset-4 decoration-amber-500/60 hover:decoration-amber-400 cursor-pointer text-amber-300 hover:text-amber-200 transition-all font-semibold flex items-center justify-between w-full" title="คลิกเพื่อนำทางด้วย Google Maps">${stName} <i class="fa-solid fa-map-pin text-[10px] text-amber-400 ml-1 opacity-80"></i></span>`;
 
@@ -593,8 +562,6 @@
                     rowBg = "bg-amber-500/10 font-bold";
                     stLabel = `<span onclick="openGoogleMaps('${stName}')" class="underline underline-offset-4 decoration-amber-400 hover:decoration-amber-300 cursor-pointer text-amber-300 hover:text-amber-200 transition-all font-bold flex items-center justify-between w-full" title="คลิกเพื่อนำทางด้วย Google Maps">${stName} <i class="fa-solid fa-location-dot text-rose-500 ml-1 animate-bounce"></i></span>`;
                 }
-
-                tr.className = rowBg;
 
                 let rowHTML = `<td class="py-2.5 px-4 bg-slate-900/90 border-r border-slate-700 sticky left-0 z-10 font-semibold text-slate-200">${stLabel}</td>`;
 
@@ -621,9 +588,11 @@
                     }
                 });
 
-                tr.innerHTML = rowHTML;
-                bodyEl.appendChild(tr);
+                bodyHTML += `<tr class="${rowBg}">${rowHTML}</tr>`;
             });
+
+            if (headEl.dataset.last !== headHTML) { headEl.innerHTML = headHTML; headEl.dataset.last = headHTML; }
+            if (bodyEl.dataset.last !== bodyHTML) { bodyEl.innerHTML = bodyHTML; bodyEl.dataset.last = bodyHTML; }
         }
 
         function calculateDistanceKM(lat1, lon1, lat2, lon2) {
@@ -680,8 +649,15 @@
                 },
                 (err) => {
                     if (isManualClick) {
-                        gpsStatus.innerHTML = `<span class="text-rose-400"><i class="fa-solid fa-circle-xmark"></i> ไม่สามารถเข้าถึง GPS ได้</span>`;
-                        alert("โปรดเปิดเปิดตำแหน่ง GPS และอนุญาตสิทธิ์ในเบราว์เซอร์");
+                        const inApp = /TrainApp/.test(navigator.userAgent);
+                        if (err && err.code === 1) {
+                            gpsStatus.innerHTML = `<span class="text-rose-400"><i class="fa-solid fa-circle-xmark"></i> ไม่ได้รับอนุญาตให้ใช้ตำแหน่ง${inApp ? ' (ตั้งค่า > แอป > สิทธิ์ > ตำแหน่ง)' : ''}</span>`;
+                            // ในแอป Android จะมีหน้าต่างพาไปตั้งค่าให้อยู่แล้ว จึงไม่ต้อง alert ซ้ำ
+                            if (!inApp) alert("โปรดอนุญาตสิทธิ์ตำแหน่งในตั้งค่าเบราว์เซอร์ แล้วกดปุ่มอีกครั้ง");
+                        } else {
+                            gpsStatus.innerHTML = `<span class="text-rose-400"><i class="fa-solid fa-circle-xmark"></i> ไม่สามารถระบุตำแหน่งได้</span>`;
+                            alert("โปรดเปิดตำแหน่ง (GPS) ของอุปกรณ์ แล้วกดปุ่มอีกครั้ง");
+                        }
                     }
                 },
                 { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
