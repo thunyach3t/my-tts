@@ -495,13 +495,42 @@
             if (box.dataset.last !== cardHTML) { box.innerHTML = cardHTML; box.dataset.last = cardHTML; }
         }
 
+        // Place ID ของแต่ละสถานีบน Google Maps -> เปิดหน้าสถานีนั้นโดยตรง ไม่ขึ้นรายการผลค้นหาหลายอัน
+        const STATION_PLACE_IDS = {
+            "วงเวียนใหญ่": "ChIJhY0NpfCY4jAR49laFyQTeaA",
+            "ตลาดพลู": "ChIJNYex7luY4jAR5mRKdctXvDc",
+            "วุฒากาศ": "ChIJP-x_cmiY4jARwpe3tvpCHrc",
+            "คลองต้นไทร": "ChIJrSPH726Y4jARGaJBdxm2IhA",
+            "จอมทอง": "ChIJ5RTxX3KY4jAR3hAdpbwWd_Y",
+            "วัดไทร": "ChIJmXExsaCi4jARMS2I55VhQ1E",
+            "วัดสิงห์": "ChIJkVrdUq6i4jARdIwBeErvZeA",
+            "บางบอน": "ChIJUSq7ZTe94jARc1mPAOBk0iE",
+            "การเคหะ": "ChIJyarowR694jARUzDMXt40PJg",
+            "รางสะแก": "ChIJ86i3lh294jAR8b5ZQtRodvA",
+            "รางโพธิ์": "ChIJAQ5atvm84jARXqAfpu2HAHA",
+            "สามแยก": "ChIJpxtQOVy84jARcOuwOObx1yU",
+            "พรมแดน": "ChIJX0BJTmm84jARt7GnszSyY9M",
+            "ทุ่งสีทอง": "ChIJRV8DTgy84jARxVWBPLv6x-A",
+            "บางน้ำจืด": "ChIJb3JmCvi74jARQtv_etmOs2Q",
+            "คอกควาย": "ChIJq6oaxly54jAR5SHvPU06MIM",
+            "บ้านขอม": "ChIJq6pqBwe54jARM2JUQHQDxPs",
+            "คลองจาก": "ChIJq6r6XFu44jARvKSaPYHVCGM",
+            "นิคมรถไฟมหาชัย": "ChIJS4Hy34W54jARfofOMYQ1m-E",
+            "มหาชัย": "ChIJ___vrm644jARnQ16OfU0Grg"
+        };
+
         function openGoogleMaps(stName) {
-            // ค้นหาด้วย "ชื่อสถานี" จริง ๆ และให้แผนที่เล็งไปที่พิกัดสถานีนั้น (กันชื่อซ้ำ เช่น สามแยก/การเคหะ)
-            const stObj = STATIONS_COORDS.find(s => s.name === stName);
             const q = encodeURIComponent('สถานีรถไฟ' + stName);
-            const url = stObj
-                ? `https://www.google.com/maps/search/${q}/@${stObj.lat},${stObj.lng},17z`
-                : `https://www.google.com/maps/search/?api=1&query=${q}`;
+            const pid = STATION_PLACE_IDS[stName];
+            let url;
+            if (pid) {
+                url = `https://www.google.com/maps/search/?api=1&query=${q}&query_place_id=${pid}`;
+            } else {
+                // สำรอง (กรณีไม่มี Place ID): ค้นหาด้วยชื่อ เล็งที่พิกัดสถานี
+                const stObj = STATIONS_COORDS.find(s => s.name === stName);
+                url = stObj ? `https://www.google.com/maps/search/${q}/@${stObj.lat},${stObj.lng},17z`
+                            : `https://www.google.com/maps/search/?api=1&query=${q}`;
+            }
             window.open(url, '_blank', 'noopener');
         }
 
